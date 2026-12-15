@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLUG: be the plug</title>
+<meta name="description" content="Share your PLUG link. Every wallet that comes in through it is yours, and you're paid a cut of the creator fees they make, every 10 minutes.">
+<!-- API origin. Empty = same origin (Railway). The github.io build sets the Railway URL here. -->
+<meta name="plug-api" content="off">
+<meta name="theme-color" content="#1D3CF2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://continad.github.io/plug-site/">
+<meta property="og:title" content="PLUG: be the plug">
+<meta property="og:description" content="Your link. Your wallets. A cut of every trade they make, paid every 10 minutes.">
+<meta property="og:image" content="https://continad.github.io/plug-site/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PLUG: be the plug">
+<meta name="twitter:description" content="Your link. Your wallets. A cut of every trade they make, paid every 10 minutes.">
+<meta name="twitter:image" content="https://continad.github.io/plug-site/assets/img/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/img/plug-side.webp">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to your link</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="PLUG home">
+    <img src="assets/img/plug-mark-192.png" alt="" width="32" height="32">
+    <span>PLUG</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#how">How it pays</a>
+    <a href="#rules">Rules</a>
+    <a href="#board">Board</a>
+  </nav>
+  <div class="nav-right">
+    <button class="ca" id="ca" type="button" disabled>
+      <span class="ca-k">CA</span><span class="ca-v" id="ca-v">posts at launch</span>
+    </button>
+    <a class="btn btn-ghost" id="buy-nav" href="#" aria-disabled="true">Buy $PLUG</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO: the product ============ -->
+<section class="hero" id="top">
+  <div class="hero-meta">
+    <span class="pill">01</span>
+    <span>A referral coin on Solana</span>
+    <span class="dot" id="engine-dot" aria-hidden="true"></span><span id="engine-text">Not launched yet</span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="hero-title"><span class="ht-a">Be the</span> <span class="ht-b">plug.</span></h1>
+      <p class="hero-sub">
+        Share your link. Every wallet that comes in through it is yours.
+        <span class="dim">You get <b id="cut-a">50%</b> of the creator fees they make, paid in SOL every 10 minutes.</span>
+      </p>
+    </div>
+
+    <!-- The socket: the working product -->
+    <div class="socket" id="panel" aria-live="polite">
+      <div class="tabs" role="tablist" aria-label="Panel">
+        <button role="tab" id="tab-link" aria-selected="true" aria-controls="view-link">My link</button>
+        <button role="tab" id="tab-board" aria-selected="false" aria-controls="view-board">Board</button>
+        <span class="tabs-wallet" id="wallet-chip" hidden></span>
+      </div>
+
+      <div class="view" id="view-link" role="tabpanel" aria-labelledby="tab-link">
+        <!-- filled by app.js -->
+        <div class="state" id="state-body">
+          <h2 class="state-h">Get your link</h2>
+          <p class="state-p">Links open the minute $PLUG launches.</p>
+        </div>
+      </div>
+
+      <div class="view" id="view-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+        <ol class="mini-board" id="mini-board"></ol>
+      </div>
+
+      <div class="socket-foot">
+        <div class="cd">
+          <span class="cd-k">Next payout</span>
+          <span class="cd-v" id="countdown">at launch</span>
+        </div>
+        <div class="cd-bar" aria-hidden="true"><i id="cd-fill"></i></div>
+      </div>
+
+      <i class="slot slot-a" aria-hidden="true"></i>
+      <i class="slot slot-b" aria-hidden="true"></i>
+    </div>
+
+    <div class="plug" id="plug" aria-hidden="true">
+      <span class="cable"></span>
+      <img src="assets/img/plug-side.webp" alt="" width="1118" height="550" decoding="async" fetchpriority="high">
+      <span class="spark" id="spark"></span>
+    </div>
+  </div>
+
+  <dl class="strip" aria-label="Live numbers">
+    <div><dt>Referrers</dt><dd id="s-refs">0</dd></div>
+    <div><dt>Wallets plugged in</dt><dd id="s-linked">0</dd></div>
+    <div><dt>Paid to referrers</dt><dd id="s-paid">0 SOL</dd></div>
+    <div><dt>Cut of creator fees</dt><dd id="s-cut">50%</dd></div>
+  </dl>
+</section>
+
+<!-- ============ HOW: one wire, five stops ============ -->
+<section class="how" id="how">
+  <div class="sec-label"><span class="pill">02</span><span>How it pays</span></div>
+  <p class="lede">Someone opens your link and signs once. <span class="dim">From then on, every trade they make, on any app, pays you part of its creator fee.</span></p>
+
+  <div class="wire" id="wire">
+    <svg class="wire-svg" id="wire-svg" aria-hidden="true"></svg>
+    <ol class="stops">
+      <li><span class="n">1</span><h3>You make a link</h3><p>Hold $PLUG, sign a message, get <code>plug/?r=yours</code>.</p></li>
+      <li><span class="n">2</span><h3>They sign through it</h3><p>One free signature. No transaction. Their wallet is locked to you for good.</p></li>
+      <li><span class="n">3</span><h3>They trade anywhere</h3><p>pump.fun, Axiom, Photon, a Telegram bot. We follow the wallet, not the app.</p></li>
+      <li><span class="n">4</span><h3>The fee is read from the trade</h3><p>Each trade's creator fee is taken from its own transaction. No estimates.</p></li>
+      <li><span class="n">5</span><h3>You're paid in SOL</h3><p>Every 10 minutes the fees are claimed and your <b class="cut-b">50%</b> is sent.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RULES: a stack of plain statements ============ -->
+<section class="rules" id="rules">
+  <div class="sec-label light"><span class="pill">03</span><span>Rules that keep it clean</span></div>
+  <ul class="rule-list">
+    <li><h3>First link wins.</h3><p>A wallet can be linked once, ever. No switching, no overrides.</p></li>
+    <li><h3>New wallets only.</h3><p>A wallet that has held or traded $PLUG before can't join a link. You can't claim people who were already here.</p></li>
+    <li><h3>Hold to earn.</h3><p>You need <b class="min-hold">100,000</b> $PLUG to make a link and to be paid. Sell below it and what you're owed is written off.</p></li>
+    <li><h3>Wash trading loses.</h3><p>Every trade pays pump.fun's full fee. You get back part of the creator share only. Trading with yourself always costs more than it earns.</p></li>
+    <li><h3>Paid from real fees.</h3><p>Nothing is paid until the fees are claimed on chain. The books are checked every round, and sends stop if they don't balance.</p></li>
+  </ul>
+</section>
+
+<!-- ============ BOARD ============ -->
+<section class="board" id="board">
+  <div class="sec-label"><span class="pill">04</span><span>Board</span></div>
+  <div class="board-head">
+    <h2 class="board-h">Biggest plugs</h2>
+    <p class="board-note" id="board-note">Ranked by what each referrer has earned.</p>
+  </div>
+  <div class="table" role="table" aria-label="Referrer leaderboard">
+    <div class="tr th" role="row">
+      <span role="columnheader">#</span><span role="columnheader">Referrer</span>
+      <span role="columnheader">Wallets</span><span role="columnheader" class="hide-s">Their volume</span>
+      <span role="columnheader">Earned</span>
+    </div>
+    <div id="board-rows" role="rowgroup"></div>
+  </div>
+</section>
+</main>
+
+<footer class="poster" id="foot">
+  <picture class="poster-plug" aria-hidden="true"><source srcset="assets/img/plug-face.webp" type="image/webp"><img src="assets/img/plug-face.png" alt="" width="821" height="640" loading="lazy" decoding="async"></picture>
+  <p class="poster-line">Plug in.</p>
+  <div class="poster-actions">
+    <a class="btn btn-solid" href="#panel">Get your link</a>
+    <a class="btn btn-ghost light" id="buy-foot" href="#" aria-disabled="true">Buy $PLUG</a>
+  </div>
+  <div class="colophon">
+    <span id="foot-ca">Contract address posts here at launch.</span>
+    <span class="foot-links" id="foot-links"></span>
+    <span>Fees are pump.fun creator fees, read from chain. Not financial advice.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script type="module" src="assets/js/app.js?v=1"></script>
+</body>
+</html>
